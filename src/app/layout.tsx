@@ -22,6 +22,12 @@ export default async function RootLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
+  let isAdmin = false;
+  if (user) {
+    const { data } = await supabase.rpc("is_admin");
+    isAdmin = data === true;
+  }
+
   return (
     <html lang="tr">
       <body className="min-h-screen antialiased">
@@ -37,6 +43,11 @@ export default async function RootLayout({
               <Link href="/materyallerim" className="hover:text-teal-700">
                 Materyallerim
               </Link>
+              {isAdmin && (
+                <Link href="/admin" className="hover:text-teal-700">
+                  Yönetim
+                </Link>
+              )}
               {user ? (
                 <form action="/auth/signout" method="post">
                   <button
