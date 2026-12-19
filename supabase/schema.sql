@@ -105,6 +105,25 @@ returns boolean language sql stable security definer set search_path = public as
     );
 $$;
 
+-- ---------- 2b) TABLO İZİNLERİ (GRANT) -------------------------------
+-- Yeni Supabase projelerinde tablolar API'ye otomatik açılmaz.
+-- Hangi satırı kimin görebileceğini aşağıdaki RLS kuralları belirler.
+
+grant usage on schema public to anon, authenticated;
+
+grant select on public.materials        to anon, authenticated;
+grant select on public.material_content to anon, authenticated;
+
+grant select, insert, update, delete on public.materials        to authenticated;
+grant select, insert, update, delete on public.material_content to authenticated;
+grant select, insert, update, delete on public.user_access      to authenticated;
+grant select, insert, update, delete on public.subscriptions    to authenticated;
+grant select on public.admins to authenticated;
+
+grant execute on function public.current_email() to anon, authenticated;
+grant execute on function public.is_admin()      to anon, authenticated;
+grant execute on function public.has_access(uuid) to anon, authenticated;
+
 -- ---------- 3) RLS (SATIR DÜZEYİNDE GÜVENLİK) ------------------------
 
 alter table public.admins           enable row level security;
