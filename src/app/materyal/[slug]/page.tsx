@@ -61,6 +61,13 @@ export default async function MaterialPage({
             loading="lazy"
           />
         </div>
+      ) : content ? (
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <p className="font-medium">Bu materyalin içeriği henüz eklenmemiş.</p>
+          <p className="mt-1 text-sm text-slate-600">
+            Yönetim ekranından oyun dosyasını veya embed adresini ekleyip kaydedin.
+          </p>
+        </div>
       ) : (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-6">
           <p className="font-medium text-amber-900">
