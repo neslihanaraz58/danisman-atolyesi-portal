@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { saveMaterial } from "@/app/admin/actions";
 import ImageUpload from "./ImageUpload";
+import HtmlUpload from "./HtmlUpload";
 
 export type MaterialFormValues = {
   id?: string;
@@ -14,6 +15,7 @@ export type MaterialFormValues = {
   shopier_url?: string | null;
   sort_order?: number;
   embed_url?: string | null;
+  file_path?: string | null;
 };
 
 const input =
@@ -89,6 +91,11 @@ export default function MaterialForm({ values = {} }: { values?: MaterialFormVal
           YouTube/Vimeo/Wordwall/Genially gibi servislerden aldığınız "yerleştir (embed)" kodunu
           olduğu gibi yapıştırabilirsiniz, adresi kendisi ayıklar.
         </p>
+      </div>
+
+      <div>
+        <span className={label}>Oyun / etkinlik dosyası (HTML)</span>
+        <HtmlUpload initialPath={values.file_path} />
       </div>
 
       <div>

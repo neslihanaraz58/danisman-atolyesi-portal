@@ -23,10 +23,11 @@ export default async function MaterialPage({
   // RLS: yetkisi olmayan kullanıcı için bu satır dönmez.
   const { data: content } = await supabase
     .from("material_content")
-    .select("embed_url")
+    .select("embed_url, file_path")
     .eq("material_id", material.id)
     .maybeSingle();
 
+  const hasGame = !!content?.file_path;
   const embedUrl =
     content?.embed_url && content.embed_url.startsWith("https://")
       ? content.embed_url
@@ -42,7 +43,14 @@ export default async function MaterialPage({
         <p className="max-w-3xl text-slate-600">{material.description}</p>
       )}
 
-      {embedUrl ? (
+      {hasGame ? (
+        <iframe
+          src={`/oyun/${encodeURIComponent(material.slug)}`}
+          title={material.title}
+          sandbox="allow-scripts allow-popups"
+          className="h-[85vh] min-h-[560px] w-full rounded-xl border border-slate-200 bg-white"
+        />
+      ) : embedUrl ? (
         <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-black">
           <iframe
             src={embedUrl}

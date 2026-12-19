@@ -23,7 +23,7 @@ export default async function EditMaterialPage({
 
   const { data: content } = await supabase
     .from("material_content")
-    .select("embed_url")
+    .select("embed_url, file_path")
     .eq("material_id", id)
     .maybeSingle();
 
@@ -31,7 +31,13 @@ export default async function EditMaterialPage({
     <div className="max-w-2xl space-y-4">
       <h1 className="text-xl font-bold">Materyali düzenle</h1>
       <Flash error={error} />
-      <MaterialForm values={{ ...material, embed_url: content?.embed_url ?? "" }} />
+      <MaterialForm
+        values={{
+          ...material,
+          embed_url: content?.embed_url ?? "",
+          file_path: content?.file_path ?? null,
+        }}
+      />
     </div>
   );
 }

@@ -65,6 +65,11 @@ export async function saveMaterial(formData: FormData) {
     back(editPath, "error", "Shopier bağlantısı https:// ile başlamalıdır.");
   }
 
+  const filePath = str(formData, "file_path");
+  if (filePath && !/^[A-Za-z0-9-]+\.html?$/.test(filePath)) {
+    back(editPath, "error", "Oyun dosyası adı geçersiz. Dosyayı yeniden yükleyin.");
+  }
+
   const row = {
     title,
     slug,
@@ -110,7 +115,7 @@ export async function saveMaterial(formData: FormData) {
   const { error: contentError } = await supabase
     .from("material_content")
     .upsert(
-      { material_id: materialId, embed_url: embed || null },
+      { material_id: materialId, embed_url: embed || null, file_path: filePath || null },
       { onConflict: "material_id" }
     );
   if (contentError) {
