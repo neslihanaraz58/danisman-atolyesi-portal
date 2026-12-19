@@ -11,3 +11,4 @@ Rehber öğretmenler için üyelikli dijital materyal sitesi (Next.js + Supabase
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
 `service_role` anahtarını asla depoya veya istemci koduna koymayın.
+ 
