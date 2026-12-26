@@ -21,9 +21,15 @@ export function coverUrl(path: string | null): string | null {
 }
 
 // Yayındaki materyalleri kategori ve erişim türüne göre listeler.
+export type CatalogOpts = {
+  category?: string;
+  visibility?: "public" | "private";
+  limit?: number;
+};
+
 export async function listMaterials(
   supabase: SupabaseClient,
-  opts: { category?: string; visibility?: "public" | "private" } = {}
+  opts: CatalogOpts = {}
 ): Promise<Material[]> {
   let query = supabase
     .from("materials")
@@ -31,16 +37,18 @@ export async function listMaterials(
     .eq("is_published", true);
   if (opts.category) query = query.eq("category", opts.category);
   if (opts.visibility) query = query.eq("visibility", opts.visibility);
-  const { data } = await query
+  query = query
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
+  if (opts.limit) query = query.limit(opts.limit);
+  const { data } = await query;
   return (data ?? []) as Material[];
 }
 
 // Liste sayfaları için: materyaller + giriş yapan kullanıcının sahip olduğu kimlikler.
 export async function loadCatalog(
   supabase: SupabaseClient,
-  opts: { category?: string; visibility?: "public" | "private" } = {}
+  opts: CatalogOpts = {}
 ) {
   const {
     data: { user },
