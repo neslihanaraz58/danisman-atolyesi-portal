@@ -52,9 +52,9 @@ export default async function HomePage() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold">Materyal setleri</h2>
+        <h2 className="mb-4 text-xl font-bold">Materyaller</h2>
         {paid.length === 0 ? (
-          <p className="text-slate-500">Setler yakında eklenecek.</p>
+          <p className="text-slate-500">Materyaller yakında eklenecek.</p>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {paid.map((m) => (

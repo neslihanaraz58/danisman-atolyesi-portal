@@ -36,7 +36,7 @@ export default async function MaterialPage({
   return (
     <div className="space-y-6">
       <Link href="/" className="text-sm text-teal-700 underline">
-        ← Vitrine dön
+        ← Ana sayfaya dön
       </Link>
       <h1 className="text-2xl font-bold">{material.title}</h1>
       {material.description && (

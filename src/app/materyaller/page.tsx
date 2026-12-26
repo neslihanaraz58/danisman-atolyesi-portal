@@ -15,7 +15,7 @@ export default async function MaterialsPage() {
       intro="Rehber öğretmenler için hazırlanmış materyal setleri. Satın aldığınız setlere, sipariş verdiğiniz e-posta adresiyle giriş yaparak ulaşırsınız."
       materials={materials}
       ownedIds={ownedIds}
-      emptyText="Setler yakında eklenecek."
+      emptyText="Materyaller yakında eklenecek."
       showStoreButton
     />
   );
