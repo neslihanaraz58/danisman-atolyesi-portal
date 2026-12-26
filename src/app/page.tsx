@@ -76,7 +76,7 @@ export default async function HomePage() {
 
       <Section
         title="Oyunlar"
-        subtitle="Ücretsiz demo oyunlar"
+        subtitle="Ücretsiz ve demo oyunlar"
         href="/oyunlar"
         materials={games}
         ownedIds={ownedIds}

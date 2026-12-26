@@ -116,6 +116,10 @@ export default function MaterialForm({ values = {} }: { values?: MaterialFormVal
           placeholder="https://www.shopier.com/..."
           className={input}
         />
+        <p className={hint}>
+          Herkese açık bir oyunda bu alan doluysa kart "Demo" (tam sürüm satışta), boşsa
+          "Ücretsiz" görünür.
+        </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">

@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 const LEFT_LINKS = [
   { href: "/videolar", label: "Videolar" },
-  { href: "/oyunlar", label: "Oyunlar (Demo)" },
+  { href: "/oyunlar", label: "Oyunlar" },
   { href: "/materyaller", label: "Materyaller" },
 ];
 

@@ -97,6 +97,20 @@ export default async function MaterialPage({
           </div>
         </div>
       )}
+
+      {material.visibility === "public" && material.shopier_url && (hasGame || embedUrl) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+          <span>Bu bir demo sürümüdür. Tam sürüm için mağazaya göz atabilirsiniz.</span>
+          <a
+            href={material.shopier_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md bg-teal-700 px-3 py-1.5 font-medium text-white hover:bg-teal-800"
+          >
+            Tam sürümü Shopier'de gör ↗
+          </a>
+        </div>
+      )}
     </div>
   );
 }
