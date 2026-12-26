@@ -1,7 +1,6 @@
 import Link from "next/link";
 import MaterialCard from "@/components/MaterialCard";
 import { createClient } from "@/lib/supabase/server";
-import { SITE } from "@/lib/site";
 import {
   getOwnedMaterials,
   listMaterials,
@@ -10,11 +9,13 @@ import {
 
 function Section({
   title,
+  subtitle,
   href,
   materials,
   ownedIds,
 }: {
   title: string;
+  subtitle?: string;
   href: string;
   materials: Material[];
   ownedIds: Set<string>;
@@ -24,7 +25,10 @@ function Section({
   return (
     <section>
       <div className="mb-4 flex items-baseline justify-between gap-4">
-        <h2 className="text-xl font-bold">{title}</h2>
+        <div>
+          <h2 className="text-xl font-bold">{title}</h2>
+          {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+        </div>
         <Link href={href} className="text-sm font-medium text-teal-700 hover:underline">
           Tümünü gör →
         </Link>
@@ -62,22 +66,6 @@ export default async function HomePage() {
           Videolar, eğitsel oyunlar ve slaytlar tek yerde. Ücretsiz demolara göz atın,
           satın aldığınız materyallere e-posta ile giriş yaparak ulaşın.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/oyunlar"
-            className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50"
-          >
-            Demo oyunları dene
-          </Link>
-          <a
-            href={SITE.shopierUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md border border-white/70 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-          >
-            Mağazaya git ↗
-          </a>
-        </div>
       </section>
 
       {empty && (
@@ -86,7 +74,13 @@ export default async function HomePage() {
         </p>
       )}
 
-      <Section title="Ücretsiz dene" href="/oyunlar" materials={games} ownedIds={ownedIds} />
+      <Section
+        title="Oyunlar"
+        subtitle="Ücretsiz demo oyunlar"
+        href="/oyunlar"
+        materials={games}
+        ownedIds={ownedIds}
+      />
       <Section title="Videolar" href="/videolar" materials={videos} ownedIds={ownedIds} />
       <Section
         title="Materyaller"
