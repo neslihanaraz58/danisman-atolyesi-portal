@@ -2,6 +2,7 @@ import Link from "next/link";
 import { saveMaterial } from "@/app/admin/actions";
 import ImageUpload from "./ImageUpload";
 import HtmlUpload from "./HtmlUpload";
+import { categoryOptions } from "@/lib/categories";
 
 export type MaterialFormValues = {
   id?: string;
@@ -47,21 +48,23 @@ export default function MaterialForm({ values = {} }: { values?: MaterialFormVal
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={label} htmlFor="category">Kategori</label>
-          <input
+          <select
             id="category"
             name="category"
-            list="categories"
             defaultValue={values.category ?? ""}
             className={input}
-          />
-          <datalist id="categories">
-            <option value="Video" />
-            <option value="Oyun" />
-            <option value="Slayt" />
-            <option value="Etkinlik" />
-            <option value="Veli Çalışmaları" />
-            <option value="Kartlar" />
-          </datalist>
+          >
+            <option value="">(Seçilmedi)</option>
+            {categoryOptions(values.category).map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <p className={hint}>
+            "Video" kategorisi Videolar, "Oyun" (herkese açık) kategorisi Oyunlar (Demo)
+            sayfasında listelenir.
+          </p>
         </div>
         <div>
           <label className={label} htmlFor="visibility">Erişim</label>

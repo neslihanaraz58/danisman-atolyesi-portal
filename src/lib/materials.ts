@@ -20,6 +20,39 @@ export function coverUrl(path: string | null): string | null {
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/material-covers/${safePath}`;
 }
 
+// Yayındaki materyalleri kategori ve erişim türüne göre listeler.
+export async function listMaterials(
+  supabase: SupabaseClient,
+  opts: { category?: string; visibility?: "public" | "private" } = {}
+): Promise<Material[]> {
+  let query = supabase
+    .from("materials")
+    .select(MATERIAL_COLUMNS)
+    .eq("is_published", true);
+  if (opts.category) query = query.eq("category", opts.category);
+  if (opts.visibility) query = query.eq("visibility", opts.visibility);
+  const { data } = await query
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  return (data ?? []) as Material[];
+}
+
+// Liste sayfaları için: materyaller + giriş yapan kullanıcının sahip olduğu kimlikler.
+export async function loadCatalog(
+  supabase: SupabaseClient,
+  opts: { category?: string; visibility?: "public" | "private" } = {}
+) {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const materials = await listMaterials(supabase, opts);
+  const ownedIds = new Set<string>();
+  if (user) {
+    for (const m of await getOwnedMaterials(supabase)) ownedIds.add(m.id);
+  }
+  return { materials, ownedIds };
+}
+
 // Giriş yapan kullanıcının erişebildiği özel materyaller:
 // süresi dolmamış user_access kayıtları + aktif abonelik varsa tüm özel arşiv.
 // Satırları RLS zaten kullanıcıya göre süzer.
